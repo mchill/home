@@ -51,7 +51,7 @@ spec:
                 mountPath: /config_src/config.yaml
                 subPath: config.yaml
         container:
-          image: kometateam/kometa:v2.5.3
+          image: kometateam/kometa:v2.5.5
           args:
             - --run
             - --read-only-config
@@ -79,7 +79,7 @@ spec:
               memory: 512Mi
       - name: notify
         container:
-          image: alpine:3.24
+          image: alpine:3.25
           command:
             - sh
             - -c
