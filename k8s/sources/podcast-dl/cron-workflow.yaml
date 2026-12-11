@@ -28,7 +28,7 @@ spec:
         retryStrategy:
           limit: "2"
         container:
-          image: node:24.22.2
+          image: node:24.24.0
           command:
             - /bin/bash
             - -c
@@ -36,7 +36,7 @@ spec:
             - |
               apt update
               apt install -y ffmpeg
-              npm install -g podcast-dl@9.1.0
+              npm install -g podcast-dl@9.5.0
               for d in /podcasts/*/; do
                 [ -f "${d}rss.txt" ] || continue
                 podcast-dl --url $(cat "${d}rss.txt") \
@@ -62,7 +62,7 @@ spec:
               memory: 512Mi
       - name: notify
         container:
-          image: alpine:3.24
+          image: alpine:3.25
           command:
             - sh
             - -c
