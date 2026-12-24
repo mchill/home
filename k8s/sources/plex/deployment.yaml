@@ -19,7 +19,7 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
       initContainers:
         - name: install-tubearchivist-plugin
-          image: alpine:3.24
+          image: alpine:3.25
           command:
             - sh
             - -euc
@@ -43,7 +43,7 @@ spec:
               mountPath: /patches
       containers:
         - name: plex
-          image: ghcr.io/linuxserver/plex:1.43.5
+          image: ghcr.io/linuxserver/plex:1.43.6
           ports:
             - name: ingress
               containerPort: 32400

@@ -27,7 +27,7 @@ spec:
         retryStrategy:
           limit: "2"
         container:
-          image: python:3.15.2-alpine
+          image: python:3.15.3-alpine
           command:
             - python
             - -u
@@ -58,7 +58,7 @@ spec:
               memory: 64Mi
       - name: notify
         container:
-          image: alpine:3.24
+          image: alpine:3.25
           command:
             - sh
             - -c

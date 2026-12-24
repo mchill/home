@@ -20,7 +20,7 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
       containers:
         - name: syncthing
-          image: syncthing/syncthing:2.1.7
+          image: syncthing/syncthing:2.2.0
           ports:
             - name: ingress
               containerPort: 8384
