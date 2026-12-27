@@ -21,8 +21,12 @@ spec:
 {{- if or (not .disableForwardAuth) .middlewares }}
       middlewares:
 {{- if not .disableForwardAuth }}
+{{- if .forwardAuth }}
+        - name: forward-auth-{{ .forwardAuth }}@file
+{{- else }}
         - name: forward-auth
           namespace: traefik
+{{- end }}
 {{- end }}
 {{- range .middlewares }}
         - name: {{ .name }}

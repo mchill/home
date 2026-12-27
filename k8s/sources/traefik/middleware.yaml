@@ -4,5 +4,5 @@ metadata:
   name: forward-auth
 spec:
   forwardAuth:
-    address: http://traefik-clusterip:4181
+    address: http://traefik-clusterip:4181/?allowed_emails=matthewchill7@gmail.com
     trustForwardHeader: true

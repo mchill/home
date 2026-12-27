@@ -22,8 +22,11 @@ spec:
               - name: dynamic-config
                 emptyDir: {}
               - name: oauth2-proxy
-                configMap:
-                  name: oauth2-proxy
+                secret:
+                  secretName: forward-auth
+                  items:
+                    - key: emails
+                      path: emails
             additionalContainers:
               - name: oauth2-proxy
                 image: quay.io/oauth2-proxy/oauth2-proxy:v7.15.6
@@ -94,7 +97,7 @@ spec:
                   - name: FOLDER
                     value: /etc/traefik/dynamic
                   - name: RESOURCE
-                    value: configmap
+                    value: both
                   - name: NAMESPACE
                     value: ALL
                 volumeMounts:

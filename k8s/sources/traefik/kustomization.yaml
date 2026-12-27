@@ -4,12 +4,7 @@ namespace: traefik
 resources:
   - middleware.yaml
   - rbac.yaml
+  - sealed-secret-forward-auth.yaml
   - sealed-secret.yaml
   - service.yaml
   - tls-store.yaml
-generatorOptions:
-  disableNameSuffixHash: true
-configMapGenerator:
-  - name: oauth2-proxy
-    literals:
-      - emails=matthewchill7@gmail.com

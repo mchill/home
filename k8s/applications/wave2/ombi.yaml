@@ -23,9 +23,9 @@ spec:
           ingress:
             routes:
               - match: Host(`ombi.mchill.io`)
-                disableForwardAuth: true
+                forwardAuth: ombi
               - match: Host(`overseerr.mchill.io`)
-                disableForwardAuth: true
+                forwardAuth: ombi
     - repoURL: https://github.com/mchill/home.git
       targetRevision: HEAD
       path: k8s/helm/charts/persistence
