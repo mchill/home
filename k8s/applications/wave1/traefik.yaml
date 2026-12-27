@@ -21,42 +21,69 @@ spec:
             additionalVolumes:
               - name: dynamic-config
                 emptyDir: {}
+              - name: oauth2-proxy
+                configMap:
+                  name: oauth2-proxy
             additionalContainers:
-              - name: traefik-forward-auth
-                image: r1cebank/traefik-forward-auth:multiarch
+              - name: oauth2-proxy
+                image: quay.io/oauth2-proxy/oauth2-proxy:v7.15.6
                 ports:
                   - name: auth
                     containerPort: 4181
                 env:
-                  - name: CONFIG
-                    value: /config
-                  - name: COOKIE_DOMAIN
-                    value: mchill.io
-                  - name: AUTH_HOST
-                    value: auth.mchill.io
-                  - name: WHITELIST
-                    value: matthewchill7@gmail.com
+                  - name: OAUTH2_PROXY_PROVIDER
+                    value: google
+                  - name: OAUTH2_PROXY_HTTP_ADDRESS
+                    value: 0.0.0.0:4181
+                  - name: OAUTH2_PROXY_UPSTREAMS
+                    value: static://202
+                  - name: OAUTH2_PROXY_REVERSE_PROXY
+                    value: "true"
+                  - name: OAUTH2_PROXY_TRUSTED_PROXY_IPS
+                    value: 10.42.0.0/16
+                  - name: OAUTH2_PROXY_REDIRECT_URL
+                    value: https://auth.mchill.io/oauth2/callback
+                  - name: OAUTH2_PROXY_COOKIE_DOMAINS
+                    value: .mchill.io
+                  - name: OAUTH2_PROXY_WHITELIST_DOMAINS
+                    value: .mchill.io
+                  - name: OAUTH2_PROXY_COOKIE_EXPIRE
+                    value: 12h
+                  - name: OAUTH2_PROXY_COOKIE_CSRF_PER_REQUEST
+                    value: "true"
+                  - name: OAUTH2_PROXY_COOKIE_CSRF_PER_REQUEST_LIMIT
+                    value: "10"
+                  - name: OAUTH2_PROXY_SKIP_PROVIDER_BUTTON
+                    value: "true"
+                  - name: OAUTH2_PROXY_APPROVAL_PROMPT
+                    value: auto
+                  - name: OAUTH2_PROXY_AUTHENTICATED_EMAILS_FILE
+                    value: /etc/oauth2-proxy/emails
                   - name: HTTP_PROXY
                     value: http://tinyproxy.mchill.lan:8888
                   - name: HTTPS_PROXY
                     value: http://tinyproxy.mchill.lan:8888
                   - name: NO_PROXY
                     value: localhost,127.0.0.1
-                  - name: SECRET
+                  - name: OAUTH2_PROXY_COOKIE_SECRET
                     valueFrom:
                       secretKeyRef:
                         name: traefik
                         key: SECRET
-                  - name: PROVIDERS_GOOGLE_CLIENT_ID
+                  - name: OAUTH2_PROXY_CLIENT_ID
                     valueFrom:
                       secretKeyRef:
                         name: traefik
                         key: PROVIDERS_GOOGLE_CLIENT_ID
-                  - name: PROVIDERS_GOOGLE_CLIENT_SECRET
+                  - name: OAUTH2_PROXY_CLIENT_SECRET
                     valueFrom:
                       secretKeyRef:
                         name: traefik
                         key: PROVIDERS_GOOGLE_CLIENT_SECRET
+                volumeMounts:
+                  - name: oauth2-proxy
+                    mountPath: /etc/oauth2-proxy
+                    readOnly: true
               - name: dynamic-config
                 image: ghcr.io/kiwigrid/k8s-sidecar:2.8.1
                 env:
@@ -120,6 +147,7 @@ spec:
                   kind: TraefikService
                   name: api@internal
               - match: Host(`auth.mchill.io`)
+                disableForwardAuth: true
                 service:
                   name: traefik-clusterip
                   port: 4181

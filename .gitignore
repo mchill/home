@@ -13,3 +13,6 @@ ansible/variables.yaml
 
 # Python
 __pycache__/
+
+# Temp
+tmp/

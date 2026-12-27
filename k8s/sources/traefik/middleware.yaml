@@ -6,5 +6,3 @@ spec:
   forwardAuth:
     address: http://traefik-clusterip:4181
     trustForwardHeader: true
-    authResponseHeaders:
-      - X-Forwarded-User
